@@ -1,5 +1,7 @@
 This repository contains the official implementation of "Detector-in-the-Loop Tracking: Active Memory Rectification for Stable Glottic Opening Localization," accepted to MIDL 2026. The paper is available at [Detector-in-the-Loop Tracking (MIDL 2026)](https://openreview.net/forum?id=dwYFYk4aeZ).
 
+It also includes LPT, "Beyond Region Memory: Local Point Tracking for Vocal Cord Localization in Video Laryngoscopy" (WACV 2027). See [LPT](#lpt).
+
 Codebase
 - This work builds on [YOLOv12: Attention-Centric Real-Time Object Detectors](https://arxiv.org/abs/2502.12524) and [SAM2](https://openreview.net/forum?id=Ha6RTeWMd0)
 - The implementation in this repository is built on the [Ultralytics](https://docs.ultralytics.com/) codebase. We thank the Ultralytics team for their excellent work and for providing a strong foundation for real-time object detection research.
@@ -64,8 +66,34 @@ Replace `botsort` with `bytetrack` to use ByteTrack instead.
 
 ---
 
+## LPT
+
+LPT uses the same detector (`ckpt/yolo_weight.pt`). It tracks points sampled from the SAM2 mask with [CoTracker3](https://github.com/facebookresearch/co-tracker) and refines each box with SAM2.
+
+**1. Install CoTracker3 and download its weights**
+
+```bash
+pip install -r requirements.txt
+pip install git+https://github.com/facebookresearch/co-tracker.git
+wget -P ckpt https://huggingface.co/facebook/cotracker3/resolve/main/scaled_online.pth
+```
+
+CoTracker3 is released under CC-BY-NC 4.0 (non-commercial use).
+
+**2. Run LPT**
+
+Place your `.mp4` files in `videos/`, then run:
+
+```bash
+python LPT.py --video_dir videos/ --save_dir output_lpt/
+```
+
+The SAM2 model is downloaded automatically on first run. Results use the same `.txt` format as CL-MC.
+
+---
+
 Acknowledgements
-- We gratefully acknowledge the authors of YOLOv12 and SAM2 for their inspiring research.
+- We gratefully acknowledge the authors of YOLOv12, SAM2 and CoTracker3 for their inspiring research.
 - Thanks to the Ultralytics project and community for their code and tooling that made this implementation possible.
 
 Citation

@@ -50,11 +50,11 @@ def run_videos(folder_dir: str, model, save_dir: str = None):
     
 
 def main():
-    yolo_path="/work/andyee1997/huayu/vocal/tracking/checkpoints/best_retrain.pt"
+    yolo_path="ckpt/yolo_weight.pt"
     
-    video_folder = '/work/andyee1997/huayu/data/videos/harborview/'
+    video_folder = 'videos/'
     
-    save_dir = '/work/andyee1997/huayu/vocal/tracking/output/bytetrack_results'
+    save_dir = 'output_bytetrack/'
     model = load_yolo_model(yolo_path)
     run_videos(video_folder, model, save_dir)
 

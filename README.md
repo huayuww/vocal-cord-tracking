@@ -1,6 +1,6 @@
 This repository contains the official implementation of "Detector-in-the-Loop Tracking: Active Memory Rectification for Stable Glottic Opening Localization," accepted to MIDL 2026. The paper is available at [Detector-in-the-Loop Tracking (MIDL 2026)](https://openreview.net/forum?id=dwYFYk4aeZ).
 
-It also includes LPT, "Beyond Region Memory: Local Point Tracking for Vocal Cord Localization in Video Laryngoscopy" (WACV 2027). See [LPT](#lpt).
+It also includes LPT, "Beyond Region Memory: Local Point Tracking for Vocal Cord Localization in Video Laryngoscopy," accepted to WACV 2027. The paper is available at [arXiv](https://arxiv.org/abs/2610.38830). See [LPT](#lpt) for usage.
 
 Codebase
 - This work builds on [YOLOv12: Attention-Centric Real-Time Object Detectors](https://arxiv.org/abs/2502.12524) and [SAM2](https://openreview.net/forum?id=Ha6RTeWMd0)
@@ -107,6 +107,17 @@ If you use this work, please cite:
 	booktitle={Medical Imaging with Deep Learning},
 	year={2026},
 	url={https://openreview.net/forum?id=dwYFYk4aeZ}
+}
+
+@inproceedings{
+	wang2026beyond,
+	title={Beyond Region Memory: Local Point Tracking for Vocal Cord Localization in Video Laryngoscopy},
+	author={Huayu Wang and Gyungmin Ko and Jung Heon Kim and Jia-Xian Jian and Dae Kon Kim and Dong Keon Lee and Hsiang-Wei Huang and Pau-Choo Chung and Linda Shapiro and Richard B. Utarnachitt and Jenq-Neng Hwang and Nathan J. White},
+	booktitle={Winter Conference on Applications of Computer Vision 2027},
+	year={2026},
+	url={https://openreview.net/forum?id=9dVSkiGNxb},
+	eprint={2610.38830},
+	archivePrefix={arXiv}
 }
 ```
 
